@@ -1,0 +1,30 @@
+{
+  "name": "micro-frontend-workspace",
+  "version": "1.0.0",
+  "description": "Micro Frontend Architecture with Webpack Module Federation - Workspace Setup",
+  "private": true,
+  "scripts": {
+    "setup": "./setup.sh",
+    "start:shell": "cd shell-app && npm start",
+    "start:profile": "cd profile-app && npm start",
+    "start:marketplace": "cd marketplace-app && npm start",
+    "start:manifest": "node manifest-server.js",
+    "build:all": "cd shell-app && npm run build && cd ../profile-app && npm run build && cd ../marketplace-app && npm run build",
+    "dev": "concurrently --names \"Shell,Profile,Market\" -c \"bgBlue.bold,bgMagenta.bold,bgGreen.bold\" \"npm run start:shell\" \"npm run start:profile\" \"npm run start:marketplace\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ravimantra/micro-frontend-workspace.git"
+  },
+  "keywords": [
+    "micro-frontend",
+    "webpack",
+    "module-federation",
+    "react"
+  ],
+  "author": "ravimantra",
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
